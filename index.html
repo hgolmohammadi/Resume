@@ -282,7 +282,7 @@
             padding: 1.35rem; box-shadow: var(--shadow-sm); transition: 0.2s;
         }
         .comp-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--gold-primary); }
-        .comp-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.65rem; }
+        .comp-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.65rem; flex-wrap: wrap; }
         .comp-title { font-weight: 800; font-size: 0.98rem; color: var(--text-primary); }
         .comp-tag { font-size: 0.68rem; font-weight: 700; color: var(--gold-primary); background: var(--gold-light); border: 1px solid var(--gold-border); padding: 0.12rem 0.5rem; border-radius: 4px; white-space: nowrap; }
         .comp-desc { font-size: 0.86rem; color: var(--text-secondary); text-align: justify; }
@@ -399,10 +399,38 @@
         body.preparing-print #publications .edu-cert-grid, body.printing-active #publications .edu-cert-grid { display: flex !important; flex-direction: column !important; gap: 0.6rem !important; }
         body.preparing-print .publications-list, body.printing-active .publications-list { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 0.42rem 1rem !important; }
         body.preparing-print .clean-list-item, body.printing-active .clean-list-item { padding-bottom: 0.35rem !important; }
-        body.preparing-print .skills-groups-wrapper, body.printing-active .skills-groups-wrapper { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 0.8rem !important; }
+        body.preparing-print .skills-groups-wrapper, body.printing-active .skills-groups-wrapper { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0.65rem !important; }
         body.preparing-print .skill-pill, body.printing-active .skill-pill { padding: 0.16rem 0.42rem !important; font-size: 7.4pt !important; background: #F8FAFC !important; border: 1px solid #CBD5E1 !important; }
 
+        /* Print typography and geometry: identical in preview and paper output. */
+        #printPagesContainer .print-a4-sheet { font-weight: 400; font-synthesis: none; }
+        #printPagesContainer .print-sheet-content { flex: 1 1 0; min-height: 0; min-width: 0; gap: 0.45rem; }
+        #printPagesContainer .print-sheet-content > * { flex: 0 0 auto; min-width: 0; }
+        #printPagesContainer .print-sheet-footer { flex: 0 0 auto; margin-top: 0.4rem; gap: 0.6rem; }
+        #printPagesContainer .print-footer-left { white-space: nowrap; flex-shrink: 0; font-weight: 600; }
+        #printPagesContainer .print-footer-right { font-weight: 400; }
+        #printPagesContainer .hero-container { grid-template-columns: minmax(0, 1.38fr) minmax(0, 1.22fr) !important; }
+        #printPagesContainer .hero-container > *, #printPagesContainer .hero-card-top-grid > *, #printPagesContainer .comp-card { min-width: 0; }
+        #printPagesContainer .hero-contact-bar a, #printPagesContainer .hero-contact-row { flex-wrap: wrap; white-space: normal; gap: 0.1rem 0.4rem; }
+        #printPagesContainer .ltr-inline { max-width: 100%; overflow-wrap: anywhere; }
+        #printPagesContainer .hero-badges { gap: 0.25rem; }
+        #printPagesContainer .hero-subtitle, #printPagesContainer .hero-badge, #printPagesContainer .profile-card p,
+        #printPagesContainer .comp-desc, #printPagesContainer .timeline-body, #printPagesContainer .timeline-list li,
+        #printPagesContainer .item-muted, #printPagesContainer .skill-pill { font-weight: 400 !important; text-align: start; }
+        #printPagesContainer .timeline-list strong, #printPagesContainer .profile-card strong { font-weight: 600 !important; }
+        #printPagesContainer .section-title, #printPagesContainer .comp-title, #printPagesContainer .role-title,
+        #printPagesContainer .box-panel-title, #printPagesContainer .item-primary { font-weight: 700 !important; }
+        #printPagesContainer .item-primary { font-size: 8.2pt; }
+        #printPagesContainer .item-secondary { font-size: 7.8pt; font-weight: 500; }
+        #printPagesContainer .item-muted { font-size: 7.5pt; }
+        #printPagesContainer .comp-card-header { flex-direction: column; align-items: flex-start; gap: 0.18rem; margin-bottom: 0.3rem; }
+        #printPagesContainer .comp-tag { font-size: 6.6pt; font-weight: 500; white-space: normal; overflow-wrap: anywhere; }
+        #printPagesContainer .skills-groups-wrapper > :last-child:nth-child(2n+1) { grid-column: 1 / -1; }
+        #printPagesContainer .print-a4-sheet.print-overflow { height: auto; min-height: 296.5mm; overflow: visible; }
+        #printPagesContainer .print-overflow .print-sheet-content { flex: 1 0 auto; }
+        #printPagesContainer .print-overflow .print-sheet-content > * { flex-shrink: 0; }
         @media print {
+            #printPagesContainer .print-overflow { break-inside: auto; }
             html, body { background: #FFF !important; color: #000 !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
             #interactiveRoot, .navbar, .bottom-nav, .toggle-indicator, .qr-modal-backdrop, .card-modal-backdrop { display: none !important; }
             #printPagesContainer { display: block !important; width: 210mm !important; }
@@ -450,7 +478,7 @@
                     <div class="biz-text">
                         <div class="biz-brand"><span class="biz-badge">ح‌گ</span><span class="t">EXECUTIVE</span></div>
                         <div class="biz-name">حمید گل‌محمدی</div>
-                        <div class="biz-sub">تحول دیجیتال و بانکداری هوشمند</div>
+                        <div class="biz-sub">تحول دیجیتال، فناوری و نوآوری</div>
                         <div class="biz-rule"></div>
                         <div class="biz-pos">
                             <div><div class="l">رئیس هیئت‌مدیره</div><div class="v">شرکت نوین‌تک (Novin Tech)</div></div>
@@ -518,19 +546,21 @@
                     <div class="executive-tag">
                         <span>Executive Digital Portfolio</span>
                         <span>•</span>
-                        <span>صنعت بانکداری، فین‌تک و فناوری اطلاعات</span>
+                        <span>تحول دیجیتال، فناوری و نوآوری</span>
                     </div>
                     <h1 class="hero-name">حمید گل‌محمدی</h1>
-                    <p class="hero-title">مدیر تحول دیجیتال و بانکداری هوشمند | رئیس هیئت‌مدیره نوین‌تک</p>
+                    <p class="hero-title">تحول دیجیتال، راهبرد فناوری و نوآوری | رئیس هیئت‌مدیره نوین‌تک</p>
                     <p class="hero-subtitle">
-مدیر تحول دیجیتال با بیش از دو دهه سابقه حرفه‌ای در فناوری اطلاعات، بانکداری و تجارت الکترونیکی، که بیش از یک دهه آن در سطح مدیریت بوده است. دارای سابقه در شبکه بانکی کشور، شرکت‌های فناوری مالی (FinTech) و نهادهای ملی تجارت الکترونیکی. متخصص در همراستاسازی راهبرد کسب‌وکار با معماری فناوری بانکی، طراحی سامانه‌های مدیریتی مبتنی بر هوش مصنوعی، راهبری دفتر مدیریت پروژه‌های سازمانی (EPMO) و سرمایه‌گذاری‌های فناورانه.
+مدیر ارشد فناوری و تحول دیجیتال با بیش از دو دهه تجربه حرفه‌ای، از جمله بیش از یک دهه در مسئولیت‌های مدیریتی؛ با سابقه راهبری تحول سازمانی، توسعه محصولات و خدمات دیجیتال، مدیریت سبد پروژه‌های کلان، برنامه‌ریزی راهبردی و سرمایه‌گذاری‌های فناورانه. تمرکز حرفه‌ای بر پیوند فناوری، راهبرد کسب‌وکار و تجربه مشتری با بهره‌گیری از هوش مصنوعی، داده و نوآوری است.
                     </p>
                     <div class="hero-badges">
-                        <span class="hero-badge">تحول دیجیتال و بانکداری هوشمند</span>
+                        <span class="hero-badge">تحول دیجیتال و نوآوری</span>
                         <span class="hero-badge">حاکمیت شرکتی و هدایت هیئت‌مدیره</span>
-                        <span class="hero-badge">مدیریت پورتفولیو و پروژه‌های کلان (EPMO)</span>
-                        <span class="hero-badge">برنامه‌ریزی راهبردی (BSC / OKR، تحلیل SWOT)</span>
-                        <span class="hero-badge">دستیارهای هوشمند بانکی و RegTech</span>
+                        <span class="hero-badge">مدیریت سبد پروژه‌های کلان (EPMO)</span>
+                        <span class="hero-badge">راهبرد کسب‌وکار و فناوری (BSC / OKR)</span>
+                        <span class="hero-badge">هوش مصنوعی و حاکمیت داده</span>
+                        <span class="hero-badge">توسعه محصولات نرم‌افزاری با هوش مصنوعی</span>
+                        <span class="hero-badge">تحلیل بازارهای مالی</span>
                     </div>
                 </div>
 
@@ -584,12 +614,9 @@
                     <span class="section-title-en">Executive Profile</span>
                 </div>
                 <div class="profile-card">
-                    <p>
-به‌عنوان <strong>مدیر تحول دیجیتال و بانکداری هوشمند بانک اقتصاد نوین</strong>، تمرکز حرفه‌ای بر راهبری تحول دیجیتال، توسعه بانکداری هوشمند و ایجاد پیوند مؤثر میان فناوری، راهبرد کسب‌وکار و تجربه مشتری است. مهم‌ترین حوزه‌های فعالیت عبارت‌اند از طراحی و توسعه سکوهای بانکداری دیجیتال، بهره‌گیری از هوش مصنوعی و تحلیل داده در تصمیم‌سازی و ارائه خدمات مالی، و توسعه مدل‌های نوین کسب‌وکار مبتنی بر اکوسیستم. رویکرد حرفه‌ای بر ایجاد ارزش پایدار، ارتقای کارایی و چابکی سازمانی، بهبود تجربه مشتری و توسعه خدمات نوآورانه بانکی، با رعایت الزامات نظارتی و حفظ تاب‌آوری عملیاتی استوار است.
-                    </p>
-                    <p>
-پشتوانه این رویکرد، بیش از دو دهه تجربه حرفه‌ای در حوزه فناوری اطلاعات، مدیریت و تحول سازمانی است که بخش مهمی از آن در مسئولیت‌های مدیریتی و راهبردی شکل گرفته است. بیش از یک دهه از این تجربه در <strong>شرکت داده‌ورزی سداد</strong> و در سمت‌های مدیر دفتر مدیریت پروژه‌های سازمانی (<span class="ltr-inline">EPMO</span>) و معاون طرح و برنامه بوده است. افزون بر آن، مشارکت در پروژه‌های ملی <strong>سازمان امور مالیاتی (طرح جامع)</strong> و <strong>مرکز توسعه تجارت الکترونیکی</strong>، از جمله نماد اعتماد الکترونیکی (ای‌نماد) و پنجره واحد تجاری، تجربه عملی در برنامه‌ریزی راهبردی و عملیاتی، مدیریت سبد پروژه‌ها، بازمهندسی فرایندها، معماری داده‌های سازمانی، مدیریت عملکرد، بودجه‌ریزی و هدایت تیم‌های تخصصی را به همراه داشته است.
-                    </p>
+                    <p>بیش از دو دهه تجربه حرفه‌ای در فناوری اطلاعات، مدیریت و تحول سازمانی، با تمرکز بر راهبری تغییرات فناورانه، هم‌راستاسازی راهبرد کسب‌وکار و فناوری، توسعه محصولات و خدمات دیجیتال و بهبود تجربه مشتری. رویکرد مدیریتی بر ایجاد ارزش پایدار، ارتقای بهره‌وری و چابکی سازمانی، تصمیم‌گیری مبتنی بر داده، نوآوری و توسعه اکوسیستم‌های کسب‌وکار استوار است.</p>
+                    <p>سابقه فعالیت در سطح هیئت‌مدیره، مدیریت تحول دیجیتال، معاونت طرح و برنامه و راهبری دفتر مدیریت پروژه‌های سازمانی (EPMO)، همراه با تجربه عملی در مدیریت سبد پروژه‌ها، بودجه‌ریزی، مدیریت عملکرد، بازمهندسی فرایندها، معماری داده و ارزیابی سرمایه‌گذاری‌های فناورانه. این تجربه در شرکت‌های فناوری، شبکه بانکی و پروژه‌های ملی از جمله طرح جامع مالیاتی، نماد اعتماد الکترونیکی و پنجره واحد تجاری شکل گرفته است.</p>
+                    <p>از حوزه‌های تمرکز حرفه‌ای، کاربرد هوش مصنوعی در تصمیم‌سازی و توسعه محصولات نرم‌افزاری از ایده تا انتشار، با بهره‌گیری از ابزارهای توسعه عامل‌محور و وایب کدینگ، و توجه به کیفیت، امنیت و قابلیت استفاده است. ترکیب دانش فناوری، مدیریت کسب‌وکار و تجربه تحلیل بازارهای مالی، پشتوانه‌ای برای ارزیابی فرصت‌های نوآوری و خلق ارزش در صنایع مختلف است.</p>
                 </div>
             </section>
 
@@ -602,10 +629,10 @@
                 <div class="competencies-grid">
                     <div class="comp-card">
                         <div class="comp-card-header">
-                            <span class="comp-title">تحول دیجیتال و بانکداری هوشمند</span>
-                            <span class="comp-tag">Smart Banking</span>
+                            <span class="comp-title">راهبری تحول دیجیتال و نوآوری</span>
+                            <span class="comp-tag">Digital Transformation</span>
                         </div>
-                        <p class="comp-desc">راهبری تحول دیجیتال بانک با ایجاد حوزه‌های کسب‌وکار جدید، بازطراحی شیوه انجام کار و تعریف طرح‌های نوآورانه مبتنی بر فناوری‌های نوین و هوش مصنوعی.</p>
+                        <p class="comp-desc">راهبری تحول دیجیتال سازمان، توسعه حوزه‌های جدید کسب‌وکار، بازطراحی شیوه انجام کار و تعریف طرح‌های نوآورانه مبتنی بر فناوری‌های نوین و هوش مصنوعی؛ با تجربه عملی در صنعت بانکداری.</p>
                     </div>
                     <div class="comp-card">
                         <div class="comp-card-header">
@@ -630,10 +657,10 @@
                     </div>
                     <div class="comp-card">
                         <div class="comp-card-header">
-                            <span class="comp-title">حاکمیت داده و هوش مصنوعی در بانکداری</span>
+                            <span class="comp-title">حاکمیت داده و راهبرد هوش مصنوعی</span>
                             <span class="comp-tag">Data & AI Strategy</span>
                         </div>
-                        <p class="comp-desc">هدایت حاکمیت داده سازمانی، تحلیل‌های بلادرنگ، اعتبارسنجی مشتریان با یادگیری ماشین (Credit Scoring)، انطباق هوشمند (RegTech) و شناسایی تقلب.</p>
+                        <p class="comp-desc">هدایت حاکمیت داده سازمانی و کاربرد هوش مصنوعی در تحلیل‌های بلادرنگ، تصمیم‌سازی و شخصی‌سازی خدمات؛ با تجربه در اعتبارسنجی مبتنی بر یادگیری ماشین، انطباق هوشمند (RegTech) و شناسایی تقلب.</p>
                     </div>
                     <div class="comp-card">
                         <div class="comp-card-header">
@@ -1106,7 +1133,7 @@
                         <h3 class="box-panel-title">دسته‌بندی مهارت‌ها و زبان‌ها</h3>
                         <div class="skills-groups-wrapper">
                             <div class="skill-group-block">
-                                <div class="item-primary" style="margin-bottom:0.4rem;">مدیریت محصول، نوآوری و راهکارهای بانکی:</div>
+                                <div class="item-primary" style="margin-bottom:0.4rem;">مدیریت محصول، نوآوری و راهکارهای دیجیتال:</div>
                                 <div class="skill-tag-cloud">
                                     <span class="skill-pill">مدیریت محصول (Product Management)</span>
                                     <span class="skill-pill">راهکارهای بانکی (Banking Solutions)</span>
@@ -1132,6 +1159,24 @@
                             </div>
 
                             <div class="skill-group-block">
+                                <div class="item-primary" style="margin-bottom:0.4rem;">توسعه نرم‌افزار با هوش مصنوعی:</div>
+                                <div class="skill-tag-cloud">
+                                    <span class="skill-pill">توسعه محصول از ایده تا انتشار</span>
+                                    <span class="skill-pill">توسعه عامل‌محور و Vibe Coding</span>
+                                    <span class="skill-pill">OpenAI Codex</span>
+                                    <span class="skill-pill">Claude Code</span>
+                                    <span class="skill-pill">Google Gemini</span>
+                                </div>
+                            </div>
+                            <div class="skill-group-block">
+                                <div class="item-primary" style="margin-bottom:0.4rem;">تحلیل بازارهای مالی:</div>
+                                <div class="skill-tag-cloud">
+                                    <span class="skill-pill">بورس، رمزارز و فارکس</span>
+                                    <span class="skill-pill">تحلیل تکنیکال کلاسیک</span>
+                                    <span class="skill-pill">Price Action</span>
+                                </div>
+                            </div>
+                            <div class="skill-group-block">
                                 <div class="item-primary" style="margin-bottom:0.4rem;">زبان‌های خارجی:</div>
                                 <div class="skill-tag-cloud">
                                     <span class="skill-pill">انگلیسی: تسلط حرفه‌ای در محیط کار (Professional Working)</span>
@@ -1151,7 +1196,7 @@
             <div class="footer-inner">
                 <div>
                     <strong style="color:#FFFFFF; font-size:1.05rem;">حمید گل‌محمدی</strong>
-                    <p style="font-size:0.85rem; margin-top:0.25rem;">مدیر تحول دیجیتال و بانکداری هوشمند | رئیس هیئت‌مدیره نوین‌تک</p>
+                    <p style="font-size:0.85rem; margin-top:0.25rem;">تحول دیجیتال، راهبرد فناوری و نوآوری | رئیس هیئت‌مدیره نوین‌تک</p>
                 </div>
                 <div style="display:flex; gap:1.5rem; flex-wrap:wrap; font-size:0.88rem;">
                     <span>تلفن: <a href="#" data-phone-link onclick="return handlePhoneClick(event)" style="color:var(--gold-primary); text-decoration:none;" class="ltr-inline is-masked" data-phone-value>نمایش شماره</a></span>
@@ -3879,21 +3924,29 @@ var qrcode = function() {
             const printContainer = document.getElementById('printPagesContainer');
             printContainer.innerHTML = '';
 
-            timelineItems.forEach(item => {
-                item.style.display = 'block';
-                item.classList.remove('collapsed');
-            });
-
             document.body.classList.add('preparing-print');
 
             const blocks = [];
             blocks.push({ el: document.querySelector('#top').cloneNode(true) });
             blocks.push({ el: document.querySelector('#profile').cloneNode(true) });
-            blocks.push({ el: document.querySelector('#competencies').cloneNode(true) });
+            const compSource = document.querySelector('#competencies');
+            const compHeader = compSource.querySelector('.section-header');
+            const compCards = Array.from(compSource.querySelectorAll('.comp-card'));
+            for (let i = 0; i < compCards.length; i += 3) {
+                const section = document.createElement('section');
+                const grid = document.createElement('div');
+                grid.className = 'competencies-grid';
+                compCards.slice(i, i + 3).forEach(card => grid.appendChild(card.cloneNode(true)));
+                if (i === 0) section.appendChild(compHeader.cloneNode(true));
+                section.appendChild(grid);
+                blocks.push({ el: section, continuationHeader: i ? compHeader : null });
+            }
 
             const expHeader = document.querySelector('#experience .section-header').cloneNode(true);
             const expItems = Array.from(document.querySelectorAll('#careerTimeline .timeline-item')).map(el => {
                 const clonedItem = el.cloneNode(true);
+                clonedItem.style.display = 'block';
+                clonedItem.classList.remove('collapsed');
                 clonedItem.querySelectorAll('.toggle-indicator').forEach(ind => ind.remove());
                 return clonedItem;
             });
@@ -3948,6 +4001,7 @@ var qrcode = function() {
                 contentArea.className = 'print-sheet-content';
                 const footerArea = document.createElement('footer');
                 footerArea.className = 'print-sheet-footer';
+                footerArea.innerHTML = `<div class="print-footer-right">حمید گل‌محمدی | تحول دیجیتال، راهبرد فناوری و نوآوری | رئیس هیئت‌مدیره نوین‌تک</div><div class="print-footer-left">صفحه ۰۰ از ۰۰</div>`;
                 sheet.appendChild(contentArea);
                 sheet.appendChild(footerArea);
                 printContainer.appendChild(sheet);
@@ -3957,18 +4011,35 @@ var qrcode = function() {
 
             let currentSheet = createNewSheet();
 
+            function exceedsPage(sheet) {
+                const content = sheet.contentArea;
+                const last = content.lastElementChild;
+                if (!last) return false;
+                return last.getBoundingClientRect().bottom > content.getBoundingClientRect().bottom - 2 ||
+                    content.scrollHeight > content.clientHeight + 1;
+            }
+
             blocks.forEach(block => {
+                block.el.querySelectorAll('[data-phone-value]').forEach(el => { el.textContent = decodePhone(); el.classList.remove('is-masked'); });
+                block.el.querySelectorAll('[data-phone-link]').forEach(a => a.setAttribute('href', 'tel:' + decodePhone()));
                 currentSheet.contentArea.appendChild(block.el);
-                const maxAllowedHeight = currentSheet.sheet.clientHeight - 68;
-                if (currentSheet.contentArea.scrollHeight > maxAllowedHeight && currentSheet.contentArea.children.length > 1) {
+                if (exceedsPage(currentSheet) && currentSheet.contentArea.children.length > 1) {
                     currentSheet.contentArea.removeChild(block.el);
                     currentSheet = createNewSheet();
+                    if (block.continuationHeader) {
+                        const header = block.continuationHeader.cloneNode(true);
+                        header.querySelector('.section-title').textContent += ' (ادامه)';
+                        block.el.prepend(header);
+                    }
                     currentSheet.contentArea.appendChild(block.el);
                 }
+                // Never hide content if an individual block exceeds a full A4 page.
+                // The native print engine may then flow it onto another physical page.
+                if (exceedsPage(currentSheet)) {
+                    currentSheet.sheet.classList.add('print-overflow');
+                    console.warn('Print block exceeds a full A4 sheet; content preserved.');
+                }
             });
-
-            printContainer.querySelectorAll('[data-phone-value]').forEach(el => { el.textContent = decodePhone(); el.classList.remove('is-masked'); });
-            printContainer.querySelectorAll('[data-phone-link]').forEach(a => a.setAttribute('href', 'tel:' + decodePhone()));
 
             const totalPages = sheets.length;
             sheets.forEach((s, idx) => {
@@ -3976,7 +4047,7 @@ var qrcode = function() {
                 const totalPagesFa = toPersianDigits(totalPages);
                 s.footerArea.innerHTML = `
                     <div class="print-footer-right">
-                        حمید گل‌محمدی | مدیر تحول دیجیتال و بانکداری هوشمند | رئیس هیئت‌مدیره نوین‌تک
+                        حمید گل‌محمدی | تحول دیجیتال، راهبرد فناوری و نوآوری | رئیس هیئت‌مدیره نوین‌تک
                     </div>
                     <div class="print-footer-left">
                         صفحه ${pageNumFa} از ${totalPagesFa}
@@ -4003,7 +4074,11 @@ var qrcode = function() {
         }
 
         /* کلیک روی «چاپ / دریافت PDF»: صفحه پیش‌نمایش چاپ باز می‌شود */
-        function triggerExecutivePrint() {
+        let previewPreparing = false;
+        async function triggerExecutivePrint() {
+            if (previewOpen || previewPreparing) return;
+            previewPreparing = true;
+            try { if (document.fonts) await document.fonts.ready; } catch (e) {} finally { previewPreparing = false; }
             if (previewOpen) return;
             previewScrollY = window.pageYOffset;
             closeCardModal(); closeQrModal();
