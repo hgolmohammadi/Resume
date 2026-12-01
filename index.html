@@ -4020,6 +4020,7 @@ var qrcode = function() {
             }
 
             blocks.forEach(block => {
+                if (currentSheet.sheet.classList.contains('print-overflow')) currentSheet = createNewSheet();
                 block.el.querySelectorAll('[data-phone-value]').forEach(el => { el.textContent = decodePhone(); el.classList.remove('is-masked'); });
                 block.el.querySelectorAll('[data-phone-link]').forEach(a => a.setAttribute('href', 'tel:' + decodePhone()));
                 currentSheet.contentArea.appendChild(block.el);
